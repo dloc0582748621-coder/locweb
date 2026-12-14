@@ -11,5 +11,5 @@ dell-xps-13.jpg
 asus-tuf.jpg
 thinkpad-e14.jpg
 
-Neu anh cua ban co duoi .png hoac .webp: mo js/products.js, sua dong "anh:" cua san pham tuong ung.
+Neu anh cua ban co duoi .png hoac .webp: mo products.js, sua dong "anh:" cua san pham tuong ung.
 Nho ghi nguon anh trong bao cao (Tai lieu tham khao).
