@@ -23,65 +23,38 @@
   animation: noel-roi var(--noel-duration) var(--noel-delay) linear infinite;
 }
 
-.noel-long-den {
-  position: fixed;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform-origin: top center;
-  animation: noel-lung-lay 3.2s ease-in-out infinite alternate;
-}
-
-.noel-long-den--trai {
-  left: 18px;
-}
-
-.noel-long-den--phai {
-  right: 18px;
-  animation-delay: -1.6s;
-}
-
 .noel-day-den {
-  width: 2px;
-  height: 54px;
-  background: #b98537;
-}
-
-.noel-than-den {
-  position: relative;
-  width: 30px;
-  height: 39px;
-  border: 2px solid #f6d47b;
-  border-radius: 9px 9px 12px 12px;
-  background: linear-gradient(90deg, #a71919, #ed4b32 48%, #a71919);
-  box-shadow: 0 0 14px rgba(255, 180, 51, 0.65);
-}
-
-.noel-than-den::before,
-.noel-than-den::after {
   position: absolute;
-  left: 5px;
-  width: 16px;
+  top: -4px;
+  left: -3%;
+  width: 106%;
+  height: 54px;
+  border-bottom: 2px solid #315b3c;
+  border-radius: 0 0 50% 50%;
+}
+
+.noel-bong-den {
+  position: absolute;
+  top: var(--noel-y);
+  left: var(--noel-x);
+  width: 12px;
+  height: 15px;
+  border-radius: 45% 45% 50% 50%;
+  background: var(--noel-color);
+  box-shadow: 0 0 8px 2px var(--noel-color);
+  transform: translateX(-50%);
+  animation: noel-nhap-nhay 1.8s ease-in-out var(--noel-delay) infinite alternate;
+}
+
+.noel-bong-den::before {
+  position: absolute;
+  top: -3px;
+  left: 4px;
+  width: 4px;
   height: 4px;
-  border: 1px solid #f6d47b;
-  border-radius: 3px;
-  background: #c52b22;
+  border-radius: 1px 1px 0 0;
+  background: #d7d2c2;
   content: "";
-}
-
-.noel-than-den::before {
-  top: -5px;
-}
-
-.noel-than-den::after {
-  bottom: -5px;
-}
-
-.noel-tua-den {
-  width: 2px;
-  height: 11px;
-  background: #f6d47b;
 }
 
 @keyframes noel-roi {
@@ -90,29 +63,16 @@
   }
 }
 
-@keyframes noel-lung-lay {
-  from {
-    transform: rotate(-5deg);
-  }
-
+@keyframes noel-nhap-nhay {
   to {
-    transform: rotate(5deg);
-  }
-}
-
-@media (max-width: 575.98px) {
-  .noel-long-den--trai {
-    left: 8px;
-  }
-
-  .noel-long-den--phai {
-    right: 8px;
+    opacity: 0.55;
+    filter: brightness(0.75);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .noel-hat-tuyet,
-  .noel-long-den {
+  .noel-bong-den {
     animation: none;
   }
 }

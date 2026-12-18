@@ -19,20 +19,22 @@
 
   scene.appendChild(snow);
 
-  ["trai", "phai"].forEach((side) => {
-    const lantern = document.createElement("div");
-    lantern.className = `noel-long-den noel-long-den--${side}`;
+  const lights = document.createElement("div");
+  lights.className = "noel-day-den";
 
-    const cord = document.createElement("span");
-    cord.className = "noel-day-den";
-    const body = document.createElement("span");
-    body.className = "noel-than-den";
-    const tassel = document.createElement("span");
-    tassel.className = "noel-tua-den";
+  const colors = ["#ff3b30", "#ffd60a", "#34c759", "#0a84ff", "#bf5af2", "#ff9f0a"];
+  for (let i = 0; i < 24; i += 1) {
+    const progress = i / 23;
+    const bulb = document.createElement("span");
+    bulb.className = "noel-bong-den";
+    bulb.style.setProperty("--noel-x", `${progress * 100}%`);
+    bulb.style.setProperty("--noel-y", `${8 + Math.sin(progress * Math.PI) * 34}px`);
+    bulb.style.setProperty("--noel-color", colors[i % colors.length]);
+    bulb.style.setProperty("--noel-delay", `${-(i % 6) * 0.18}s`);
+    lights.appendChild(bulb);
+  }
 
-    lantern.append(cord, body, tassel);
-    scene.appendChild(lantern);
-  });
+  scene.appendChild(lights);
 
   document.body.appendChild(scene);
 })();
